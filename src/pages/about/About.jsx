@@ -214,7 +214,7 @@ const About = () => {
         <div className="about-content-container">
           <h2>About Us</h2>
           <p>
-            Om Green Energy is a forward-thinking company committed to providing sustainable and eco-friendly energy solutions through high-quality biomass products. Our mission is to support industries and communities in transitioning toward cleaner and renewable energy alternatives that reduce environmental impact while maintaining efficient performance.
+            Om Green Energy is the forward-thinking company committed to providing sustainable and eco-friendly energy solutions through high-quality biomass products. Our mission is to support industries and communities in transitioning toward cleaner and renewable energy alternatives that reduce environmental impact while maintaining efficient performance.
           </p>
           <p>
             We specialize in the supply and processing of biomass-based materials such as dry coconut shells, coconut shell charcoal, activated charcoal, and other biomass fuel products. These products are carefully sourced from natural agricultural by-products and processed using reliable methods to ensure consistent quality and performance.
