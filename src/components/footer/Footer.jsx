@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import "./footer.css";
 import { Link } from "react-router-dom";
-import logo from "../../assets/images/cocoLogo2.png";
+import logo from "../../assets/images/logoIcon.png";
 import galleryImg from "../../assets/images/collage.png";
 import axios from "axios";
 
