@@ -14,6 +14,8 @@ import CocoCharcoal from "./pages/service_page/CocoCharcoal";
 import ActivatedCharcoal from "./pages/service_page/ActivatedCharcoal";
 import Cocopeat from "./pages/service_page/Cocopeat";
 import Certificate from "./pages/certificate/Certificate";
+import Videos from "./pages/videos/Videos";
+import SocialIcons from "./components/socialIcons/SocialIcons";
 
 function App() {
   return (
@@ -25,6 +27,7 @@ function App() {
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/blogs" element={<BlogPage />} />
+        <Route path="/videos" element={<Videos />} />
 
         {/* Individual Product Routes */}
         <Route path="/product/biomass-briquettes" element={<BiomassBriquettes />} />
@@ -37,6 +40,7 @@ function App() {
       </Routes>
 
       <Footer />
+      <SocialIcons />
     </BrowserRouter>
   );
 }

@@ -319,24 +319,238 @@
 
 
 
+// import React, { useState, useEffect } from "react";
+// import { Link, useLocation } from "react-router-dom";
+// import axios from "axios";
+// import "./navbar.css";
+// import logo from "../../assets/images/logoIcon.png";
+// // import logo from "../../assets/images/logo12.png";
+// // import logo from "../../assets/images/l1.png";
+
+// const Navbar = () => {
+//   const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
+//   const DOMAIN_NAME = import.meta.env.VITE_DOMAIN_NAME;
+
+//   const [menuOpen, setMenuOpen] = useState(false);
+//   const [servicesOpen, setServicesOpen] = useState(false);
+//   const [dropdownOpen, setDropdownOpen] = useState(false);
+//   const [categories, setCategories] = useState([]);
+//   const location = useLocation();
+
+//   /* ===============================
+//      FETCH CATEGORIES FROM BACKEND
+//   =============================== */
+//   useEffect(() => {
+//     fetchCategories();
+//   }, []);
+
+//   const fetchCategories = async () => {
+//     try {
+//       const response = await axios.get(
+//         `${API_BASE_URL}/api/categories`,
+//         { params: { domainName: DOMAIN_NAME } }
+//       );
+
+//       let categoryList = [];
+
+//       // Handle all possible backend formats
+//       if (Array.isArray(response.data)) {
+//         categoryList = response.data;
+//       } else if (Array.isArray(response.data?.data)) {
+//         categoryList = response.data.data;
+//       } else if (Array.isArray(response.data?.categories)) {
+//         categoryList = response.data.categories;
+//       }
+
+//       setCategories(categoryList);
+
+//     } catch (error) {
+//       console.error("Category fetch error:", error);
+//     }
+//   };
+
+//   /* ===============================
+//      RESET MENU ON ROUTE CHANGE
+//   =============================== */
+//   useEffect(() => {
+//     window.scrollTo({ top: 0, behavior: "smooth" });
+//     setMenuOpen(false);
+//     setServicesOpen(false);
+//     setDropdownOpen(false);
+//   }, [location]);
+
+//   /* ===============================
+//      CLOSE DROPDOWN WHEN CLICK OUTSIDE
+//   =============================== */
+//   useEffect(() => {
+//     const handleClickOutside = (event) => {
+//       if (dropdownOpen && !event.target.closest('.dropdown')) {
+//         setDropdownOpen(false);
+//       }
+//     };
+
+//     document.addEventListener('mousedown', handleClickOutside);
+//     return () => document.removeEventListener('mousedown', handleClickOutside);
+//   }, [dropdownOpen]);
+
+//   /* ===============================
+//      SLUG GENERATOR
+//   =============================== */
+//   const generateSlug = (name) => {
+//     return name?.toLowerCase().replace(/\s+/g, "-");
+//   };
+
+//   return (
+//     <>
+//       <nav className="custom-navbar">
+//         <div className="nav-container">
+
+//           {/* Logo */}
+//           <Link to="/" className="logo">
+//             <img src={logo} alt="Logo" className="navbar-logo w-100" />
+//           </Link>
+
+//           {/* Desktop Menu */}
+//           <ul className="nav-links desktop">
+//             <li><Link to="/">Home</Link></li>
+//             <li><Link to="/about">About</Link></li>
+
+//             {/* Dynamic Products Dropdown */}
+//             <li 
+//               className={`dropdown ${dropdownOpen ? 'dropdown-active' : ''}`}
+//             >
+//               <div 
+//                 className="dropdown-title"
+//                 onClick={() => setDropdownOpen(!dropdownOpen)}
+//               >
+//                 Products ▾
+//               </div>
+
+//               <ul className="dropdown-menu" onClick={(e) => e.stopPropagation()}>
+//                 {categories.length > 0 ? (
+//                   categories.map((cat) => (
+//                     <li key={cat._id}>
+//                       <Link 
+//                         to={`/product/${generateSlug(cat.name)}`}
+//                         onClick={() => setDropdownOpen(false)}
+//                       >
+//                         {cat.name}
+//                       </Link>
+//                     </li>
+//                   ))
+//                 ) : (
+//                   <li className="no-category">No Categories</li>
+//                 )}
+//               </ul>
+//             </li>
+
+//             <li><Link to="/blogs">Blogs</Link></li>
+//             <li><Link to="/certificates">Certificates</Link></li>
+//             <li><Link to="/videos">Videos</Link></li>
+//             <li><Link to="/contact">Contact</Link></li>
+//           </ul>
+
+//           {/* Hamburger */}
+//           <div
+//             className="hamburger"
+//             onClick={() => setMenuOpen(!menuOpen)}
+//           >
+//             <span></span>
+//             <span></span>
+//             <span></span>
+//           </div>
+//         </div>
+//       </nav>
+
+//       {/* Overlay */}
+//       {menuOpen && (
+//         <div className="overlay" onClick={() => setMenuOpen(false)}></div>
+//       )}
+
+//       {/* Mobile Menu */}
+//       <div className={`mobile-menu ${menuOpen ? "show" : ""}`}>
+//         <ul>
+//           <li><Link to="/">Home</Link></li>
+//           <li><Link to="/about">About</Link></li>
+
+//           <li>
+//             <div
+//               className="mobile-dropdown-title"
+//               onClick={() => setServicesOpen(!servicesOpen)}
+//             >
+//               Our Products ▾
+//             </div>
+
+//             {servicesOpen && (
+//               <ul className="mobile-submenu">
+//                 {categories.length > 0 ? (
+//                   categories.map((cat) => (
+//                     <li key={cat._id}>
+//                       <Link
+//                         to={`/product/${generateSlug(cat.name)}`}
+//                         onClick={() => setMenuOpen(false)}
+//                       >
+//                         {cat.name}
+//                       </Link>
+//                     </li>
+//                   ))
+//                 ) : (
+//                   <li className="no-category">No Categories</li>
+//                 )}
+//               </ul>
+//             )}
+//           </li>
+
+//           <li><Link to="/blogs">Blogs</Link></li>
+//           <li><Link to="/certificates">Certificates</Link></li>
+//           <li><Link to="/videos">Videos</Link></li>
+//           <li><Link to="/contact">Contact</Link></li>
+//         </ul>
+//       </div>
+//     </>
+//   );
+// };
+
+// export default Navbar;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import axios from "axios";
 import "./navbar.css";
-import logo from "../../assets/images/logo12.png";
-// import logo from "../../assets/images/l1.png";
+import logo from "../../assets/images/logoIcon.png";
 
 const Navbar = () => {
+
   const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
   const DOMAIN_NAME = import.meta.env.VITE_DOMAIN_NAME;
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
   const [categories, setCategories] = useState([]);
+
   const location = useLocation();
 
   /* ===============================
-     FETCH CATEGORIES FROM BACKEND
+     FETCH CATEGORIES
   =============================== */
   useEffect(() => {
     fetchCategories();
@@ -344,6 +558,7 @@ const Navbar = () => {
 
   const fetchCategories = async () => {
     try {
+
       const response = await axios.get(
         `${API_BASE_URL}/api/categories`,
         { params: { domainName: DOMAIN_NAME } }
@@ -351,7 +566,6 @@ const Navbar = () => {
 
       let categoryList = [];
 
-      // Handle all possible backend formats
       if (Array.isArray(response.data)) {
         categoryList = response.data;
       } else if (Array.isArray(response.data?.data)) {
@@ -371,10 +585,34 @@ const Navbar = () => {
      RESET MENU ON ROUTE CHANGE
   =============================== */
   useEffect(() => {
+
     window.scrollTo({ top: 0, behavior: "smooth" });
+
     setMenuOpen(false);
     setServicesOpen(false);
+    setDropdownOpen(false);
+
   }, [location]);
+
+  /* ===============================
+     CLOSE DROPDOWN OUTSIDE CLICK
+  =============================== */
+  useEffect(() => {
+
+    const handleClickOutside = (event) => {
+
+      if (dropdownOpen && !event.target.closest(".dropdown")) {
+        setDropdownOpen(false);
+      }
+
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+
+    return () =>
+      document.removeEventListener("mousedown", handleClickOutside);
+
+  }, [dropdownOpen]);
 
   /* ===============================
      SLUG GENERATOR
@@ -386,42 +624,74 @@ const Navbar = () => {
   return (
     <>
       <nav className="custom-navbar">
+
         <div className="nav-container">
 
           {/* Logo */}
           <Link to="/" className="logo">
-            <img src={logo} alt="Logo" className="navbar-logo w-100" />
+            <img src={logo} alt="Logo" className="navbar-logo" />
           </Link>
 
           {/* Desktop Menu */}
           <ul className="nav-links desktop">
-            <li><Link to="/">Home</Link></li>
-            <li><Link to="/about">About</Link></li>
 
-            {/* Dynamic Products Dropdown */}
-            <li className="dropdown">
-              <div className="dropdown-title">
-                Our Products ▾
-              </div>
+            <li>
+              <Link to="/">Home</Link>
+            </li>
+
+            <li>
+              <Link to="/about">About</Link>
+            </li>
+
+            {/* PRODUCTS DROPDOWN */}
+            <li className={`dropdown ${dropdownOpen ? "dropdown-active" : ""}`}>
+
+              <button
+                className="dropdown-title"
+                onClick={() => setDropdownOpen(!dropdownOpen)}
+              >
+                Products ▾
+              </button>
 
               <ul className="dropdown-menu">
+
                 {categories.length > 0 ? (
                   categories.map((cat) => (
+
                     <li key={cat._id}>
-                      <Link to={`/product/${generateSlug(cat.name)}`}>
+                      <Link
+                        to={`/product/${generateSlug(cat.name)}`}
+                        onClick={() => setDropdownOpen(false)}
+                      >
                         {cat.name}
                       </Link>
                     </li>
+
                   ))
                 ) : (
                   <li className="no-category">No Categories</li>
                 )}
+
               </ul>
+
             </li>
 
-            <li><Link to="/blogs">Blogs</Link></li>
-            <li><Link to="/certificates">Certificates</Link></li>
-            <li><Link to="/contact">Contact</Link></li>
+            <li>
+              <Link to="/blogs">Blogs</Link>
+            </li>
+
+            <li>
+              <Link to="/certificates">Certificates</Link>
+            </li>
+
+            <li>
+              <Link to="/videos">Videos</Link>
+            </li>
+
+            <li>
+              <Link to="/contact">Contact</Link>
+            </li>
+
           </ul>
 
           {/* Hamburger */}
@@ -433,21 +703,34 @@ const Navbar = () => {
             <span></span>
             <span></span>
           </div>
+
         </div>
+
       </nav>
 
       {/* Overlay */}
       {menuOpen && (
-        <div className="overlay" onClick={() => setMenuOpen(false)}></div>
+        <div
+          className="overlay"
+          onClick={() => setMenuOpen(false)}
+        ></div>
       )}
 
       {/* Mobile Menu */}
       <div className={`mobile-menu ${menuOpen ? "show" : ""}`}>
+
         <ul>
-          <li><Link to="/">Home</Link></li>
-          <li><Link to="/about">About</Link></li>
 
           <li>
+            <Link to="/">Home</Link>
+          </li>
+
+          <li>
+            <Link to="/about">About</Link>
+          </li>
+
+          <li>
+
             <div
               className="mobile-dropdown-title"
               onClick={() => setServicesOpen(!servicesOpen)}
@@ -456,29 +739,52 @@ const Navbar = () => {
             </div>
 
             {servicesOpen && (
+
               <ul className="mobile-submenu">
+
                 {categories.length > 0 ? (
                   categories.map((cat) => (
+
                     <li key={cat._id}>
+
                       <Link
                         to={`/product/${generateSlug(cat.name)}`}
                         onClick={() => setMenuOpen(false)}
                       >
                         {cat.name}
                       </Link>
+
                     </li>
+
                   ))
                 ) : (
                   <li className="no-category">No Categories</li>
                 )}
+
               </ul>
+
             )}
+
           </li>
 
-          <li><Link to="/blogs">Blogs</Link></li>
-          <li><Link to="/certificates">Certificates</Link></li>
-          <li><Link to="/contact">Contact</Link></li>
+          <li>
+            <Link to="/blogs">Blogs</Link>
+          </li>
+
+          <li>
+            <Link to="/certificates">Certificates</Link>
+          </li>
+
+          <li>
+            <Link to="/videos">Videos</Link>
+          </li>
+
+          <li>
+            <Link to="/contact">Contact</Link>
+          </li>
+
         </ul>
+
       </div>
     </>
   );

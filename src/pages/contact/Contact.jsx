@@ -206,7 +206,7 @@
 
 
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import axios from "axios";
 import "./Contact.css";
 import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt } from "react-icons/fa";
@@ -226,6 +226,46 @@ const Contact = () => {
 
   const [loading, setLoading] = useState(false);
   const [responseMsg, setResponseMsg] = useState("");
+  const [contactData, setContactData] = useState(null);
+  const [fetchLoading, setFetchLoading] = useState(true);
+
+  // Fetch contact page data from backend
+  useEffect(() => {
+    fetchContactData();
+  }, []);
+
+  const fetchContactData = async () => {
+    try {
+      const response = await axios.get(`${API_BASE_URL}/api/contact-page`, {
+        params: { domainName: DOMAIN_NAME },
+      });
+
+      console.log("Contact API Response:", response.data);
+
+      let data = null;
+
+      if (response.data) {
+        if (Array.isArray(response.data)) {
+          data = response.data[0];
+        } else if (response.data?.data) {
+          data = Array.isArray(response.data.data)
+            ? response.data.data[0]
+            : response.data.data;
+        } else if (response.data?.contactPage) {
+          data = response.data.contactPage;
+        } else {
+          data = response.data;
+        }
+      }
+
+      console.log("Parsed Contact Data:", data);
+      setContactData(data);
+    } catch (error) {
+      console.error("Error fetching contact data:", error);
+    } finally {
+      setFetchLoading(false);
+    }
+  };
 
   const handleChange = (e) => {
     setFormData({
@@ -281,25 +321,46 @@ const Contact = () => {
         {/* LEFT CARD */}
         <div className="contact-card">
 
-          <h3>Om Green Energy</h3>
+          <h3>{contactData?.pageTitle || "Om Green Energy"}</h3>
 
-          <p>www.omgeecof.com.com</p>
+          {contactData?.description && <p>{contactData.description}</p>}
 
-          <p>
-            <FaPhoneAlt /> +91 9021583010
-          </p>
+          {/* Phone numbers */}
+          {contactData?.phone && (
+            <p>
+              <FaPhoneAlt /> +91 {contactData.phone}
+            </p>
+          )}
 
-          <p>
-            <FaEnvelope /> info@swaminamglobal.com
-          </p>
+          {contactData?.additionalPhone && (
+            <p>
+              <FaPhoneAlt /> +91 {contactData.additionalPhone}
+            </p>
+          )}
 
-          <p>
-            Mon-Sat (available 24x7 on whatsapp)
-          </p>
+          {contactData?.email && (
+            <p>
+              <FaEnvelope /> {contactData.email}
+            </p>
+          )}
 
-          <p>
-            <FaMapMarkerAlt /> Plot no. 19, Apex Enterprise, Khadgaon Road, Dattawadi, Nagpur
-          </p>
+          {contactData?.additionalEmail && (
+            <p>
+              <FaEnvelope /> {contactData.additionalEmail}
+            </p>
+          )}
+
+          {contactData?.timing && (
+            <p>
+              {contactData.timing}
+            </p>
+          )}
+
+          {contactData?.address && (
+            <p>
+              <FaMapMarkerAlt /> {contactData.address}
+            </p>
+          )}
 
           <div className="social-icons">
             <FaFacebookF />

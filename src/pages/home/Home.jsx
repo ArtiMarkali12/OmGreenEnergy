@@ -263,8 +263,8 @@ import Reviews from "../../components/Reviews";
 
 // import cocoShell from "../../assets/images/charcoal.png";
 
-import cocoShell  from "../../assets/images/coco_wood2.png";
-import cocoWood from "../../assets/images/ban1.png";
+import cocoShell  from "../../assets/images/coco_wood3.png";
+import cocoWood from "../../assets/images/ban11.png";
 import dc1 from "../../assets/images/dc1.png";
 
 // Timeline images
