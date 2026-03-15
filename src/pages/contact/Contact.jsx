@@ -208,7 +208,7 @@
 
 import React, { useState, useEffect } from "react";
 import axios from "axios";
-import "./Contact.css";
+import "./contact.css";
 import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt } from "react-icons/fa";
 import { FaFacebookF, FaInstagram, FaYoutube, FaWhatsapp, FaLinkedin } from "react-icons/fa";
 
