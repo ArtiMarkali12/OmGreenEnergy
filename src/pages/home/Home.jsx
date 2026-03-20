@@ -1,262 +1,3 @@
-// import { useState, useEffect } from "react";
-// import { motion, AnimatePresence } from "framer-motion";
-// import "./home.css";
-
-// // ✅ Correct Image Imports
-// import cocoShell from "../../assets/images/coco_shell.png";
-// import cocoWood from "../../assets/images/coco_wood2.png";
-// import dc1 from "../../assets/images/dc1.png";
-
-// const images = [cocoShell, cocoWood, dc1];
-
-// export default function Home() {
-//   const [current, setCurrent] = useState(0);
-
-//   // Auto Slide Effect
-//   useEffect(() => {
-//     const interval = setInterval(() => {
-//       setCurrent((prev) => (prev + 1) % images.length);
-//     }, 4000);
-
-//     return () => clearInterval(interval);
-//   }, []);
-
-//   return (
-//     <div className="hero-container">
-
-//       {/* Background Image Carousel */}
-//       <AnimatePresence mode="wait">
-//         <motion.img
-//           key={current}
-//           src={images[current]}
-//           alt="Green Energy Slide"
-//           className="hero-image"
-//           initial={{ opacity: 0, scale: 1.1 }}
-//           animate={{ opacity: 1, scale: 1 }}
-//           exit={{ opacity: 0 }}
-//           transition={{ duration: 1.5 }}
-//         />
-//       </AnimatePresence>
-
-//       {/* Dark Overlay */}
-//       <div className="hero-overlay"></div>
-
-//       {/* Content */}
-//       <div className="hero-content">
-//         <motion.h1
-//           initial={{ y: 40, opacity: 0 }}
-//           animate={{ y: 0, opacity: 1 }}
-//           transition={{ duration: 1 }}
-//         >
-//           Om Green Energy
-//         </motion.h1>
-
-//         <motion.p
-//           initial={{ y: 40, opacity: 0 }}
-//           animate={{ y: 0, opacity: 1 }}
-//           transition={{ delay: 0.4, duration: 1 }}
-//         >
-//           Powering Tomorrow with Sustainable & Renewable Energy Solutions
-//         </motion.p>
-
-//         <motion.button
-//           initial={{ y: 40, opacity: 0 }}
-//           animate={{ y: 0, opacity: 1 }}
-//           transition={{ delay: 0.8, duration: 1 }}
-//           className="hero-btn"
-//         >
-//           Get Quote
-//         </motion.button>
-//       </div>
-
-//     </div>
-//   );
-// }
-
-
-
-
-
-
-
-
-// import { useState, useEffect } from "react";
-// import "./home.css";
-
-// import cocoShell from "../../assets/images/charcoal.png";
-// import cocoWood from "../../assets/images/coco_wood2.png";
-// import dc1 from "../../assets/images/dc1.png";
-// import { useNavigate } from "react-router-dom";
-
-
-// const images = [cocoShell, cocoWood, dc1];
-
-// export default function Home() {
-
-
-//     useEffect(() => {
-//   const items = document.querySelectorAll(".timeline-item");
-
-//   const observer = new IntersectionObserver(
-//     (entries) => {
-//       entries.forEach((entry) => {
-//         if (entry.isIntersecting) {
-//           entry.target.classList.add("show");
-//         }
-//       });
-//     },
-//     { threshold: 0.2 }
-//   );
-
-//   items.forEach((item) => observer.observe(item));
-
-//   return () => {
-//     items.forEach((item) => observer.unobserve(item));
-//   };
-// }, []);
-
-
-
-
-
-
-// // ==============================================
-
-
-
-//   const [current, setCurrent] = useState(0);
-
-//   useEffect(() => {
-//     const interval = setInterval(() => {
-//       setCurrent((prev) => (prev + 1) % images.length);
-//     }, 4000);
-
-//     return () => clearInterval(interval);
-//   }, []);
-
-//   return (
-//     <>
-//       {/* ================= HERO SECTION ================= */}
-//       {/* <div className="hero-container">
-//         <div
-//           className="hero-bg"
-//           style={{ backgroundImage: `url(${images[current]})` }}
-//         ></div>
-
-//         <div className="hero-overlay"></div>
-
-//         <div className="hero-content">
-//           <h1>Om Green Energy</h1>
-//           <p>
-//             Powering Tomorrow with Sustainable & Renewable Energy Solutions
-//           </p>
-//           <button className="hero-btn">Get Quote</button>
-//         </div>
-//       </div> */}
-
-
-//       <div
-//   className="hero-container"
-//   style={{ backgroundImage: `url(${images[current]})` }}
-// >
-//   <div className="hero-overlay"></div>
-
-//   <div className="hero-content">
-//     <h1>Om Green Energy</h1>
-//     <p>
-//       Powering Tomorrow with Sustainable & Renewable Energy Solutions
-//     </p>
-//     <button className="hero-btn">Get Quote</button>
-//   </div>
-// </div>
-
-//       {/* ================= CARDS SECTION ================= */}
-//       <section className="services-section">
-//         <h2 className="section-title">Our Core Services</h2>
-
-//         <div className="services-container">
-//           <div className="service-card">
-//             <h3>Coconut Shell Processing</h3>
-//             <p>
-//               High-quality coconut shell collection and eco-friendly
-//               processing for sustainable energy production.
-//             </p>
-//           </div>
-
-//           <div className="service-card">
-//             <h3>Biomass Fuel Supply</h3>
-//             <p>
-//               Supplying premium biomass fuel solutions to industries for
-//               efficient and green power generation.
-//             </p>
-//           </div>
-
-//           <div className="service-card">
-//             <h3>Renewable Consulting</h3>
-//             <p>
-//               Expert guidance for businesses to shift towards renewable and
-//               sustainable energy systems.
-//             </p>
-//           </div>
-//         </div>
-//       </section>
-
-
-
-// {/* ================= TIMELINE PROCESS SECTION ================= */}
-// <section className="timeline-section">
-//   <h2 className="section-title">Our Working Process</h2>
-
-//   <div className="timeline">
-
-//     <div className="timeline-item">
-//       <div className="timeline-dot"></div>
-//       <div className="timeline-content">
-//         <h3>Raw Material Collection</h3>
-//         <p>We collect high quality coconut shells from trusted sources.</p>
-//       </div>
-//     </div>
-
-//     <div className="timeline-item">
-//       <div className="timeline-dot"></div>
-//       <div className="timeline-content">
-//         <h3>Eco Processing</h3>
-//         <p>Shells are processed using sustainable and clean technology.</p>
-//       </div>
-//     </div>
-
-//     <div className="timeline-item">
-//       <div className="timeline-dot"></div>
-//       <div className="timeline-content">
-//         <h3>Distribution</h3>
-//         <p>Efficient delivery of biomass fuel to industries nationwide.</p>
-//       </div>
-//     </div>
-
-//   </div>
-// </section>
-
-
-
-      
-//     </>
-//   );
-// }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 import { useState, useEffect } from "react";
 import "./home.css";
 import Reviews from "../../components/Reviews";
@@ -516,3 +257,290 @@ export default function Home() {
     </>
   );
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// import { useState, useEffect } from "react";
+// import { motion, AnimatePresence } from "framer-motion";
+// import "./home.css";
+
+// // ✅ Correct Image Imports
+// import cocoShell from "../../assets/images/coco_shell.png";
+// import cocoWood from "../../assets/images/coco_wood2.png";
+// import dc1 from "../../assets/images/dc1.png";
+
+// const images = [cocoShell, cocoWood, dc1];
+
+// export default function Home() {
+//   const [current, setCurrent] = useState(0);
+
+//   // Auto Slide Effect
+//   useEffect(() => {
+//     const interval = setInterval(() => {
+//       setCurrent((prev) => (prev + 1) % images.length);
+//     }, 4000);
+
+//     return () => clearInterval(interval);
+//   }, []);
+
+//   return (
+//     <div className="hero-container">
+
+//       {/* Background Image Carousel */}
+//       <AnimatePresence mode="wait">
+//         <motion.img
+//           key={current}
+//           src={images[current]}
+//           alt="Green Energy Slide"
+//           className="hero-image"
+//           initial={{ opacity: 0, scale: 1.1 }}
+//           animate={{ opacity: 1, scale: 1 }}
+//           exit={{ opacity: 0 }}
+//           transition={{ duration: 1.5 }}
+//         />
+//       </AnimatePresence>
+
+//       {/* Dark Overlay */}
+//       <div className="hero-overlay"></div>
+
+//       {/* Content */}
+//       <div className="hero-content">
+//         <motion.h1
+//           initial={{ y: 40, opacity: 0 }}
+//           animate={{ y: 0, opacity: 1 }}
+//           transition={{ duration: 1 }}
+//         >
+//           Om Green Energy
+//         </motion.h1>
+
+//         <motion.p
+//           initial={{ y: 40, opacity: 0 }}
+//           animate={{ y: 0, opacity: 1 }}
+//           transition={{ delay: 0.4, duration: 1 }}
+//         >
+//           Powering Tomorrow with Sustainable & Renewable Energy Solutions
+//         </motion.p>
+
+//         <motion.button
+//           initial={{ y: 40, opacity: 0 }}
+//           animate={{ y: 0, opacity: 1 }}
+//           transition={{ delay: 0.8, duration: 1 }}
+//           className="hero-btn"
+//         >
+//           Get Quote
+//         </motion.button>
+//       </div>
+
+//     </div>
+//   );
+// }
+
+
+
+
+
+
+
+
+// import { useState, useEffect } from "react";
+// import "./home.css";
+
+// import cocoShell from "../../assets/images/charcoal.png";
+// import cocoWood from "../../assets/images/coco_wood2.png";
+// import dc1 from "../../assets/images/dc1.png";
+// import { useNavigate } from "react-router-dom";
+
+
+// const images = [cocoShell, cocoWood, dc1];
+
+// export default function Home() {
+
+
+//     useEffect(() => {
+//   const items = document.querySelectorAll(".timeline-item");
+
+//   const observer = new IntersectionObserver(
+//     (entries) => {
+//       entries.forEach((entry) => {
+//         if (entry.isIntersecting) {
+//           entry.target.classList.add("show");
+//         }
+//       });
+//     },
+//     { threshold: 0.2 }
+//   );
+
+//   items.forEach((item) => observer.observe(item));
+
+//   return () => {
+//     items.forEach((item) => observer.unobserve(item));
+//   };
+// }, []);
+
+
+
+
+
+
+// // ==============================================
+
+
+
+//   const [current, setCurrent] = useState(0);
+
+//   useEffect(() => {
+//     const interval = setInterval(() => {
+//       setCurrent((prev) => (prev + 1) % images.length);
+//     }, 4000);
+
+//     return () => clearInterval(interval);
+//   }, []);
+
+//   return (
+//     <>
+//       {/* ================= HERO SECTION ================= */}
+//       {/* <div className="hero-container">
+//         <div
+//           className="hero-bg"
+//           style={{ backgroundImage: `url(${images[current]})` }}
+//         ></div>
+
+//         <div className="hero-overlay"></div>
+
+//         <div className="hero-content">
+//           <h1>Om Green Energy</h1>
+//           <p>
+//             Powering Tomorrow with Sustainable & Renewable Energy Solutions
+//           </p>
+//           <button className="hero-btn">Get Quote</button>
+//         </div>
+//       </div> */}
+
+
+//       <div
+//   className="hero-container"
+//   style={{ backgroundImage: `url(${images[current]})` }}
+// >
+//   <div className="hero-overlay"></div>
+
+//   <div className="hero-content">
+//     <h1>Om Green Energy</h1>
+//     <p>
+//       Powering Tomorrow with Sustainable & Renewable Energy Solutions
+//     </p>
+//     <button className="hero-btn">Get Quote</button>
+//   </div>
+// </div>
+
+//       {/* ================= CARDS SECTION ================= */}
+//       <section className="services-section">
+//         <h2 className="section-title">Our Core Services</h2>
+
+//         <div className="services-container">
+//           <div className="service-card">
+//             <h3>Coconut Shell Processing</h3>
+//             <p>
+//               High-quality coconut shell collection and eco-friendly
+//               processing for sustainable energy production.
+//             </p>
+//           </div>
+
+//           <div className="service-card">
+//             <h3>Biomass Fuel Supply</h3>
+//             <p>
+//               Supplying premium biomass fuel solutions to industries for
+//               efficient and green power generation.
+//             </p>
+//           </div>
+
+//           <div className="service-card">
+//             <h3>Renewable Consulting</h3>
+//             <p>
+//               Expert guidance for businesses to shift towards renewable and
+//               sustainable energy systems.
+//             </p>
+//           </div>
+//         </div>
+//       </section>
+
+
+
+// {/* ================= TIMELINE PROCESS SECTION ================= */}
+// <section className="timeline-section">
+//   <h2 className="section-title">Our Working Process</h2>
+
+//   <div className="timeline">
+
+//     <div className="timeline-item">
+//       <div className="timeline-dot"></div>
+//       <div className="timeline-content">
+//         <h3>Raw Material Collection</h3>
+//         <p>We collect high quality coconut shells from trusted sources.</p>
+//       </div>
+//     </div>
+
+//     <div className="timeline-item">
+//       <div className="timeline-dot"></div>
+//       <div className="timeline-content">
+//         <h3>Eco Processing</h3>
+//         <p>Shells are processed using sustainable and clean technology.</p>
+//       </div>
+//     </div>
+
+//     <div className="timeline-item">
+//       <div className="timeline-dot"></div>
+//       <div className="timeline-content">
+//         <h3>Distribution</h3>
+//         <p>Efficient delivery of biomass fuel to industries nationwide.</p>
+//       </div>
+//     </div>
+
+//   </div>
+// </section>
+
+
+
+      
+//     </>
+//   );
+// }
+
+
+
+
+
+
+
+
+
+
+
+
+
+

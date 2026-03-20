@@ -1,3 +1,114 @@
+import React, { useEffect, useState } from "react";
+import axios from "axios";
+import "./blog.css";
+
+const Blog = () => {
+  const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
+  const DOMAIN_NAME = import.meta.env.VITE_DOMAIN_NAME;
+
+  const [blogs, setBlogs] = useState([]);
+
+  useEffect(() => {
+    fetchBlogs();
+  }, []);
+
+  const fetchBlogs = async () => {
+    try {
+      const res = await axios.get(`${API_BASE_URL}/api/blogs`, {
+        params: { domainName: DOMAIN_NAME },
+      });
+
+      const data = res.data;
+
+      if (Array.isArray(data)) setBlogs(data);
+      else if (Array.isArray(data.blogs)) setBlogs(data.blogs);
+      else if (Array.isArray(data.data)) setBlogs(data.data);
+      else setBlogs([]);
+
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  return (
+    <div className="blog-page">
+
+      {/* HERO SECTION */}
+      <div className="blog-hero">
+        <div className="hero-overlay">
+          <p>HOME / BLOGS</p>
+          <h1>BLOGS</h1>
+        </div>
+      </div>
+
+      {/* BLOG CONTENT */}
+      <div className="blog-wrapper">
+
+        {blogs.map((blog, index) => {
+
+          const content = blog.content || "";
+
+          return (
+            <div
+              className={`blog-row ${index % 2 !== 0 ? "reverse" : ""}`}
+              key={blog._id || index}
+            >
+
+              {/* IMAGE */}
+              <div className="blog-img">
+                <img
+                  src={blog.image || "https://via.placeholder.com/600x350"}
+                  alt={blog.title}
+                />
+              </div>
+
+              {/* TEXT */}
+              <div className="blog-text">
+
+                <h2>{blog.title}</h2>
+
+                <p>{content}</p>
+
+              </div>
+
+            </div>
+          );
+        })}
+
+      </div>
+    </div>
+  );
+};
+
+export default Blog;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // import React, { useEffect, useState } from "react";
 // import axios from "axios";
 // import "./Blog.css";
@@ -241,88 +352,3 @@
 
 
 
-
-
-import React, { useEffect, useState } from "react";
-import axios from "axios";
-import "./blog.css";
-
-const Blog = () => {
-  const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
-  const DOMAIN_NAME = import.meta.env.VITE_DOMAIN_NAME;
-
-  const [blogs, setBlogs] = useState([]);
-
-  useEffect(() => {
-    fetchBlogs();
-  }, []);
-
-  const fetchBlogs = async () => {
-    try {
-      const res = await axios.get(`${API_BASE_URL}/api/blogs`, {
-        params: { domainName: DOMAIN_NAME },
-      });
-
-      const data = res.data;
-
-      if (Array.isArray(data)) setBlogs(data);
-      else if (Array.isArray(data.blogs)) setBlogs(data.blogs);
-      else if (Array.isArray(data.data)) setBlogs(data.data);
-      else setBlogs([]);
-
-    } catch (err) {
-      console.error(err);
-    }
-  };
-
-  return (
-    <div className="blog-page">
-
-      {/* HERO SECTION */}
-      <div className="blog-hero">
-        <div className="hero-overlay">
-          <p>HOME / BLOGS</p>
-          <h1>BLOGS</h1>
-        </div>
-      </div>
-
-      {/* BLOG CONTENT */}
-      <div className="blog-wrapper">
-
-        {blogs.map((blog, index) => {
-
-          const content = blog.content || "";
-
-          return (
-            <div
-              className={`blog-row ${index % 2 !== 0 ? "reverse" : ""}`}
-              key={blog._id || index}
-            >
-
-              {/* IMAGE */}
-              <div className="blog-img">
-                <img
-                  src={blog.image || "https://via.placeholder.com/600x350"}
-                  alt={blog.title}
-                />
-              </div>
-
-              {/* TEXT */}
-              <div className="blog-text">
-
-                <h2>{blog.title}</h2>
-
-                <p>{content}</p>
-
-              </div>
-
-            </div>
-          );
-        })}
-
-      </div>
-    </div>
-  );
-};
-
-export default Blog;
